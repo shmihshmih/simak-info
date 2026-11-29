@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#131c19">
+  <meta name="description" content="Анимированная хронология и читательский рейтинг романов и повестей из собрания «Миры Клиффорда Саймака».">
+  <title>Миры Клиффорда Саймака</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="books.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header class="hero">
+    <div class="hero-inner frame">
+      <p class="edition"><span class="edition-mark" aria-hidden="true">✦</span> Собрание сочинений «Поляриса»</p>
+      <h1>Миры Клиффорда <em>Саймака</em></h1>
+      <p class="hero-meta" id="hero-meta"></p>
+    </div>
+  </header>
+
+  <main class="exhibit" id="exhibit">
+    <div class="frame">
+      <section class="chart" aria-labelledby="chart-title">
+        <div class="chart-header">
+          <div class="chart-heading">
+            <h2 id="chart-title">Первые публикации</h2>
+            <p class="chart-description" id="chart-description">Год первого выхода, включая журнальные публикации</p>
+          </div>
+          <div class="mode-switch" role="group" aria-label="Вид графика">
+            <button type="button" data-mode="time" aria-pressed="true"><span class="mode-icon timeline-icon" aria-hidden="true"></span> Хронология</button>
+            <button type="button" data-mode="rating" aria-pressed="false"><span class="mode-icon rating-icon" aria-hidden="true"></span> Рейтинг</button>
+          </div>
+          <div class="chart-controls">
+            <label class="select">
+              <span class="sr-only">Жанр</span>
+              <select id="genre">
+                <option value="all">Романы и повести</option>
+                <option value="novel">Романы</option>
+                <option value="novella">Повести</option>
+              </select>
+            </label>
+            <button type="button" class="button fullscreen" id="fullscreen" aria-label="На весь экран" title="На весь экран"><span aria-hidden="true" class="fullscreen-icon"></span></button>
+          </div>
+        </div>
+        <div class="plot" id="plot" data-axis="time">
+          <div class="plot-plane" id="plot-plane">
+            <div id="plot-guides"></div>
+            <div class="plot-selection" id="plot-selection" hidden aria-hidden="true"><span></span></div>
+            <div id="cards"></div>
+          </div>
+        </div>
+      </section>
+
+      <details class="sources">
+        <summary>Источники и методика</summary>
+        <div class="source-notes">
+          <p>Состав собрания сверён по оглавлениям томов «Поляриса», жанры — по библиографии Фантлаба. «Город» учитывается как единое произведение. <a href="https://fantlab.ru/series226" target="_blank" rel="noopener">Оглавления томов</a> · <a href="https://fantlab.ru/autor5" target="_blank" rel="noopener">Библиография Фантлаба</a></p>
+          <p>Год на шкале и на карточке означает первую публикацию произведения. Для романов, печатавшихся по частям, указан год выхода первой части. <a href="https://www.simak-bibliography.com/" target="_blank" rel="noopener">Международная библиография Саймака</a></p>
+          <p>Рейтинг показывает среднюю оценку произведения на Фантлабе по десятибалльной шкале. Работы с одинаковым баллом стоят на одной высоте. При равенстве баллов места определяет число оценок. <span id="rating-date"></span></p>
+          <p><a href="cover-sources.html">Источники обложек</a></p>
+        </div>
+      </details>
+    </div>
+
+    <dialog class="annotation-dialog" id="book-annotation" aria-labelledby="annotation-title" aria-describedby="annotation-text">
+      <form method="dialog" class="annotation-close">
+        <button type="submit" class="button" aria-label="Закрыть аннотацию" autofocus>×</button>
+      </form>
+      <div class="annotation-layout">
+        <img class="annotation-cover" id="annotation-cover" alt="">
+        <div class="annotation-heading">
+          <p class="annotation-meta" id="annotation-meta"></p>
+          <h2 id="annotation-title"></h2>
+          <p class="annotation-original" id="annotation-original" lang="en"></p>
+        </div>
+        <div class="annotation-story">
+          <p id="annotation-text"></p>
+          <a id="annotation-source" target="_blank" rel="noopener">Источник аннотации</a>
+          <details class="annotation-plot" id="annotation-plot">
+            <summary>Сюжет со спойлерами</summary>
+            <p id="annotation-plot-text"></p>
+            <a id="annotation-plot-source" target="_blank" rel="noopener">Источник сюжетной выжимки</a>
+          </details>
+        </div>
+      </div>
+    </dialog>
+  </main>
+</body>
+</html>
