@@ -8,6 +8,7 @@
   <title>Миры Клиффорда Саймака</title>
   <link rel="stylesheet" href="style.css">
   <script src="books.js" defer></script>
+  <script src="illustrations.js" defer></script>
   <script src="app.js" defer></script>
 </head>
 <body>
@@ -30,6 +31,7 @@
           <div class="mode-switch" role="group" aria-label="Вид графика">
             <button type="button" data-mode="time" aria-pressed="true"><span class="mode-icon timeline-icon" aria-hidden="true"></span> Хронология</button>
             <button type="button" data-mode="rating" aria-pressed="false"><span class="mode-icon rating-icon" aria-hidden="true"></span> Рейтинг</button>
+            <button type="button" data-mode="year-rating" aria-pressed="false">По годам</button>
           </div>
           <div class="chart-controls">
             <label class="select">
@@ -48,6 +50,30 @@
             <div id="plot-guides"></div>
             <div class="plot-selection" id="plot-selection" hidden aria-hidden="true"><span></span></div>
             <div id="cards"></div>
+          </div>
+          <div class="scatter" id="rating-by-year" hidden>
+            <div class="scatter-graph" role="group" aria-label="Оценки произведений по годам первой публикации">
+              <span class="scatter-y-title">Рейтинг Фантлаба</span>
+              <div class="scatter-scale" id="scatter-scale" aria-hidden="true"></div>
+              <div class="scatter-scroll" id="scatter-scroll" role="region" aria-label="Годы публикации">
+                <div class="scatter-canvas">
+                  <div class="scatter-plane" id="scatter-plane"></div>
+                </div>
+              </div>
+              <span class="scatter-x-title">Год первой публикации</span>
+              <div class="scatter-preview" id="scatter-preview" aria-hidden="true" hidden>
+                <img alt="">
+                <div>
+                  <p class="scatter-preview-title"></p>
+                  <p class="scatter-preview-meta"></p>
+                  <p class="scatter-preview-score"></p>
+                </div>
+              </div>
+            </div>
+            <div class="scatter-leaders">
+              <h3>Самые высокие оценки</h3>
+              <ol id="scatter-leaders"></ol>
+            </div>
           </div>
         </div>
       </section>
@@ -74,6 +100,23 @@
           <h2 id="annotation-title"></h2>
           <p class="annotation-original" id="annotation-original" lang="en"></p>
         </div>
+        <section class="annotation-gallery" id="annotation-gallery" aria-labelledby="annotation-gallery-title" hidden>
+          <div class="annotation-gallery-toolbar">
+            <h3 id="annotation-gallery-title">Иллюстрации</h3>
+            <div class="annotation-gallery-controls">
+              <button type="button" class="button" id="illustration-previous" aria-label="Предыдущая иллюстрация" aria-controls="illustration-figure">Назад</button>
+              <span class="illustration-count" id="illustration-count" aria-hidden="true"></span>
+              <button type="button" class="button" id="illustration-next" aria-label="Следующая иллюстрация" aria-controls="illustration-figure">Дальше</button>
+            </div>
+          </div>
+          <figure class="illustration-figure" id="illustration-figure">
+            <div class="illustration-media">
+              <img id="illustration-image" width="1200" height="800" alt="" decoding="async">
+              <p id="illustration-error" role="status" hidden>Иллюстрация не загрузилась.</p>
+            </div>
+            <figcaption id="illustration-caption" aria-live="polite"></figcaption>
+          </figure>
+        </section>
         <div class="annotation-story">
           <p id="annotation-text"></p>
           <a id="annotation-source" target="_blank" rel="noopener">Источник аннотации</a>

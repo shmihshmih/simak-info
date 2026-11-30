@@ -135,7 +135,7 @@ select option { background: var(--surface); }
 
 .plot { position: relative; height: 24rem; margin-top: .75rem; isolation: isolate; }
 .plot-plane { position: absolute; inset: 0; }
-.plot[data-axis='time'] .plot-plane { bottom: 1.75rem; }
+.plot:is([data-axis='time'], [data-axis='year-rating']) .plot-plane { bottom: 1.75rem; }
 .plot[data-axis='rating'] .plot-plane { left: 2.8rem; }
 .plot-plane::before { content: ''; position: absolute; inset: 0; pointer-events: none; }
 .plot[data-axis='time'] .plot-plane::before { box-shadow: 0 1px #828c7b; }
@@ -187,9 +187,150 @@ select option { background: var(--surface); }
 .year-marker::after { content: ''; width: .36rem; height: .36rem; background: #bfac84; border-radius: 50%; }
 .year-marker:is(:hover, [aria-pressed='true'])::after { background: var(--accent); box-shadow: 0 0 0 2px #eac48980; }
 
+.plot[data-axis='year-rating'] { min-height: max(52rem, calc(var(--scatter-card-height, 0px) * 7 + 7rem)); }
+.scatter {
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto;
+  gap: .7rem;
+  height: 100%;
+}
+.scatter-graph {
+  --scatter-gutter: calc(var(--scatter-card-width, 0px) / 2 + .25rem);
+  --scatter-top: 2rem;
+  --scatter-bottom: 2rem;
+  position: relative;
+  min-width: 0;
+}
+.scatter-y-title, .scatter-x-title { position: absolute; color: var(--muted); font-size: .875rem; }
+.scatter-y-title { top: 0; left: 0; }
+.scatter-x-title { inset: auto 0 0 2.8rem; text-align: center; }
+.scatter-scroll {
+  position: absolute;
+  inset: 0 0 1.5rem 2.8rem;
+  overflow: auto hidden;
+  scrollbar-color: #788a7b #131c19;
+}
+.scatter-scroll:focus-visible { outline-offset: 0; }
+.scatter-canvas {
+  position: relative;
+  min-width: calc(var(--scatter-card-width, 0px) * 17 + var(--scatter-gutter) * 2);
+  height: 100%;
+}
+.scatter-scale {
+  position: absolute;
+  inset: var(--scatter-top) auto calc(1.5rem + var(--scatter-bottom) + var(--scatter-scrollbar, 0px) + 1px) 0;
+  width: 2.45rem;
+}
+.scatter-plane {
+  position: absolute;
+  inset: var(--scatter-top) var(--scatter-gutter) var(--scatter-bottom);
+  border: solid #828c7b;
+  border-width: 0 0 1px 1px;
+}
+.scatter-tick { position: absolute; pointer-events: none; }
+.scatter-year { top: 0; bottom: 0; border-left: 1px solid #aabb9f29; }
+.scatter-rating { left: calc(-1 * var(--scatter-gutter)); right: 0; border-top: 1px solid #aabb9f29; }
+.scatter-year span, .scatter-scale span {
+  position: absolute;
+  color: var(--muted);
+  font-size: .875rem;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+.scatter-year span { top: calc(100% + .55rem); translate: -50% 0; }
+.scatter-scale span { right: 0; translate: 0 -50%; }
+.scatter-position { position: absolute; }
+.scatter-position::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: var(--cover-distance, 0px);
+  border-top: 1px solid #98ab99;
+  transform-origin: left center;
+  rotate: var(--cover-angle, 0rad);
+  pointer-events: none;
+}
+.scatter-displaced:has(.book-target:is(:hover, :focus-visible)) { z-index: 1; }
+.scatter-displaced:has(.book-target:is(:hover, :focus-visible))::before { border-color: var(--accent); }
+.scatter-displaced:has(.book-target:is(:hover, :focus-visible))::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: .4rem;
+  height: .4rem;
+  border: 1px solid var(--accent);
+  border-radius: 50%;
+  background: var(--surface);
+  translate: -50% -50%;
+  pointer-events: none;
+}
+.scatter-book {
+  position: absolute;
+  top: var(--cover-y, 0px);
+  left: var(--cover-x, 0px);
+  width: max-content;
+  translate: -50% -50%;
+}
+.scatter-leader > .book-card { border-color: var(--accent); }
+.scatter-book:has(.book-target:is(:hover, :focus-visible)) {
+  z-index: 1;
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+.scatter-preview {
+  position: absolute;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: 10rem minmax(0, 1fr);
+  align-items: center;
+  gap: .7rem;
+  width: min(27rem, 100%);
+  padding: .55rem;
+  border: 1px solid #788a7b;
+  border-radius: .4rem;
+  background: #223028;
+  box-shadow: 0 7px 22px #080f0bbb;
+  pointer-events: none;
+}
+.scatter-preview img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 5 / 7;
+  border-radius: .15rem;
+  background: #111913;
+  object-fit: contain;
+}
+.scatter-preview-title { font: normal 1.05rem/1.15 var(--serif); overflow-wrap: anywhere; }
+.scatter-preview-meta { margin-top: .4rem; color: var(--muted); font-size: .875rem; }
+.scatter-preview-score { margin-top: .15rem; color: var(--accent); font-size: .94rem; font-weight: 750; }
+.scatter-leaders { border-top: 1px solid var(--line); padding-top: .6rem; }
+.scatter-leaders h3 { color: var(--muted); font-size: .875rem; font-weight: 600; }
+.scatter-leaders ol {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .35rem 1.1rem;
+  margin: .3rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+.scatter-top-book {
+  display: inline-flex;
+  align-items: baseline;
+  gap: .45rem;
+  padding: .15rem 0;
+  text-align: left;
+  border: 0;
+  background: transparent;
+  font-size: .9rem;
+}
+.scatter-top-book strong { color: var(--accent); font-variant-numeric: tabular-nums; }
+.scatter-top-book:is(:hover, :focus-visible) span { text-decoration: underline; text-underline-offset: .18em; }
+
 #cards { position: absolute; inset: 0; overflow: clip; pointer-events: none; }
 .book-point { position: absolute; left: var(--x, 0); top: var(--y, 0); }
-.book-point .book-card { width: 11.75rem; min-height: var(--card-height, 0); zoom: var(--card-scale, 1); }
+:is(.book-point, .scatter-book) > .book-card { width: 11.75rem; min-height: var(--card-height, 0); zoom: var(--card-scale, 1); }
 .book-target { position: absolute; inset: 0; padding: 0; border: 0; background: transparent; border-radius: .25rem; pointer-events: auto; }
 .book-target:focus-visible { outline-offset: -2px; }
 .book-card {
@@ -251,18 +392,50 @@ select option { background: var(--surface); }
 .annotation-dialog::backdrop { background: #0b120fc9; backdrop-filter: blur(3px); }
 .annotation-close { position: absolute; top: .75rem; right: .75rem; }
 .annotation-close button { width: 2.35rem; min-height: 2.35rem; padding: 0; font-size: 1.6rem; line-height: 1; }
-.annotation-layout { display: grid; grid-template-columns: minmax(7rem, 10.5rem) minmax(0, 1fr); gap: .9rem 1.3rem; }
-.annotation-cover { grid-row: span 2; width: 100%; max-height: 16rem; border-radius: .25rem; object-fit: contain; }
-.annotation-heading { padding-right: 2.4rem; }
+.annotation-layout { display: grid; grid-template-columns: 7rem minmax(0, 1fr); gap: .9rem 1.3rem; }
+.annotation-cover { width: 100%; max-height: 10.5rem; border-radius: .25rem; object-fit: contain; }
+.annotation-heading { align-self: center; padding-right: 2.4rem; }
 .annotation-meta { color: var(--soft-accent); font-size: .86rem; font-weight: 650; font-variant-numeric: tabular-nums; }
 .annotation-heading h2 { margin-block: .35rem; font: normal clamp(1.5rem, 4.4vw, 2.4rem)/1.08 var(--serif); overflow-wrap: anywhere; }
 .annotation-original { color: var(--muted); font-size: .93rem; }
-.annotation-story { font-size: 1rem; line-height: 1.55; }
+.annotation-story { grid-column: 1 / -1; font-size: 1rem; line-height: 1.55; }
 .annotation-story a { display: inline-block; margin-top: .85rem; font-size: .88rem; }
 .annotation-plot { margin-top: 1rem; border-top: 1px solid #516357; }
 .annotation-plot summary { padding-block: .55rem .25rem; color: var(--soft-accent); font-weight: 650; }
 .annotation-plot summary:hover { color: var(--accent); }
 .annotation-plot[open] p { margin-top: .5rem; }
+
+.annotation-gallery {
+  grid-column: 1 / -1;
+  padding-block: .85rem;
+  border-top: 1px solid #516357;
+  border-bottom: 1px solid #516357;
+}
+.annotation-gallery-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: .6rem 1rem;
+  margin-bottom: .7rem;
+}
+.annotation-gallery-toolbar h3 { font: normal 1.35rem/1.15 var(--serif); }
+.annotation-gallery-controls { display: flex; align-items: center; gap: .55rem; }
+.annotation-gallery-controls .button { min-height: 2.75rem; padding-inline: .7rem; }
+.illustration-count { min-width: 3ch; color: var(--muted); text-align: center; font-variant-numeric: tabular-nums; }
+.illustration-figure { margin: 0; }
+.illustration-media {
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  aspect-ratio: 3 / 2;
+  border: 1px solid #516357;
+  border-radius: .4rem;
+  background: #131c19;
+  color: var(--muted);
+}
+.illustration-media img { display: block; width: 100%; height: 100%; object-fit: contain; }
+.illustration-figure figcaption { margin-top: .55rem; color: var(--text); font-family: var(--serif); }
 
 .sources { padding-block: .38rem .55rem; color: var(--muted); font-size: .9rem; }
 .sources summary { width: max-content; }
@@ -295,16 +468,19 @@ select option { background: var(--surface); }
   .book-text { padding: .55rem; }
   .plot-guide.additional .tick-label { display: none; }
   .plot[data-axis='rating'] .plot-plane { left: 2.55rem; }
+  .plot[data-axis='year-rating'] { min-height: max(42rem, calc(var(--scatter-card-height, 0px) * 7 + 7rem)); }
+  .scatter-canvas { min-width: calc(var(--scatter-card-width, 0px) * 22 + var(--scatter-gutter) * 2); }
   .tick-label { font-size: .77rem; }
 }
 @media (max-width: 34rem) {
   .annotation-layout { grid-template-columns: 4.6rem minmax(0, 1fr); gap: .8rem; }
-  .annotation-cover { grid-row: auto; max-height: 7.25rem; }
-  .annotation-story { grid-column: 1 / -1; }
+  .annotation-cover { max-height: 7.25rem; }
 }
 @media (max-width: 29rem) {
   .mode-icon { display: none; }
   .fullscreen { width: 2rem; }
+  .scatter-preview { grid-template-columns: minmax(0, 1fr); width: min(14rem, 100%); text-align: center; }
+  .scatter-preview img { width: min(10rem, 100%); justify-self: center; }
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }

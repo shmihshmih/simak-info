@@ -1,0 +1,33 @@
+Клиффорд Саймак, «Город» (1952)
+
+Пять сюжетных иллюстраций. Использован встроенный генератор изображений.
+
+01-departure.png — Уэбстеры покидают город
+
+Use case: illustration-story
+Asset type: one original, landscape 3:2 interior story illustration for a series of book illustrations.
+Primary request: the first scene from Clifford D. Simak’s City, “The Websters leave the city.” The Websters are quietly departing their almost-empty city for the countryside.
+Scene/backdrop: from street level, an unusually quiet avenue of mid-century American brick and limestone buildings recedes toward the horizon. A few strips of wild grass grow at the curbs. In the foreground, the departing family loads a single battered suitcase into their compact, smoothly rounded 1950s vision of a future automobile, pointed toward the open road. One member of the family looks back up the empty street. The absence of other traffic and people makes the depopulation legible. The buildings stand intact and the ordinary departure carries the narrative.
+Style/medium: authentic hand-painted 1950s American science-fiction magazine interior art, opaque gouache and dry-brushed ink on slightly toned paper, decisive illustration shapes, visible brushwork and restrained offset-print grain. Period-futurist silhouettes and carefully drawn human gestures. Full-bleed art across the scene.
+Composition/mood: spread-like horizontal storytelling, clear foreground action against an impressive but empty street, deep perspective, still and quietly wistful. Warm ochre sunset across the facades versus deep petrol-blue and olive shadows, with a small touch of rusty red.
+Constraints: one image, no words or legible signs, no magazine masthead, no lettering, no border or watermark. No explosions or ruined skyscrapers. Original scene composition with the visual language of the period.
+
+02-jupiter.png — Фаулер и Таузер на Юпитере
+
+Фаулер и его пёс Таузер, оба в гладких, сильных телах одного и того же юпитерианского вида, остановились у водопада на Юпитере. Покажи их как двух живых, неброско инопланетных бегущих зверей с низкими обтекаемыми силуэтами, которые только что замерли у подножия обрыва. Белая кристаллическая скала, аммиачный водопад переливается тонкой радугой, над багряно-лиловой равниной плывёт дождевой туман. Сцена открывает красоту чужой планеты их новому зрению. Широкая композиция, герои читаются на фоне светлого каскада. Одна горизонтальная иллюстрация 3:2 к «Городу» Клиффорда Саймака. Рисованная журнальная фантастика 1950-х: плотная гуашь, сухая кисть, лёгкая фактура печатной бумаги, выразительные силуэты, ограниченная палитра, иллюстрация во весь кадр. Без надписей, рамок и водяных знаков.
+
+Текст эпизода: https://lecturia.org/en/short-stories/clifford-d-simak-desertion/25195/
+
+03-jenkins.png — Возвращение в дом Уэбстеров
+
+Джон Уэбстер возвращается в старый загородный дом своей семьи, где его встречают робот Дженкинс и разумные псы. На потёртой деревянной веранде Дженкинс с матовым металлическим корпусом и простым спокойным лицом чуть наклоняется к гостю. Один пёс поднимает морду к человеку, как собеседник, остальные внимательно слушают. Псы выглядят как настоящие собаки. Ракурс с крыльца позволяет увидеть лес и тёплый свет из дома. Тихая радость долгожданной встречи, охра, глухая оливковая зелень и сине-серые тени. Одна горизонтальная иллюстрация 3:2 к «Городу» Клиффорда Саймака. Рисованная журнальная фантастика 1950-х: плотная гуашь, сухая кисть, лёгкая фактура печатной бумаги, выразительные силуэты, ограниченная палитра, иллюстрация во весь кадр. Без надписей, рамок и водяных знаков.
+
+Описание эпизода: https://www.simak-bibliography.com/content.php?work=36
+
+04-nathaniel-speaks.png — Натаниэль говорит
+
+«Город» (1952). Натаниэль говорит. Брюс Уэбстер присел рядом с Натаниэлем и внимательно слушает говорящего пса. Собака выглядит как настоящая собака и смотрит ему прямо в лицо. В светлой домашней рабочей комнате открыто окно, на подоконнике дневные тени от ветвей. Важен маленький жест удивления перед событием, которое меняет мир. Одна горизонтальная сюжетная иллюстрация 3:2 к произведению Клиффорда Саймака. Рисованная американская журнальная фантастика 1950-х: плотная гуашь, сухая кисть, лёгкая фактура офсетной печати, ясные силуэты, естественные жесты и сдержанная палитра. Полноформатная композиция. Без напечатанных надписей, рамок, логотипов и водяных знаков.
+
+05-robots-return.png — Роботы возвращаются за Дженкинсом
+
+«Город» (1952). Роботы возвращаются за Дженкинсом. В эпилоге старый робот Дженкинс на холме у дома Уэбстеров встречает Эндрю, который вышел из вернувшегося звездолёта. Две различимые фигуры роботов стоят у тихого крыльца, вокруг пустой луг; людей и псов в кадре нет. Дженкинс напоминает спокойного ретрофутуристического слугу с закруглённой стальной головой, простым лицом и потёртым корпусом. Горизонт раннего вечера, приглушённая охра. Одна горизонтальная сюжетная иллюстрация 3:2 к произведению Клиффорда Саймака. Рисованная американская журнальная фантастика 1950-х: плотная гуашь, сухая кисть, лёгкая фактура офсетной печати, ясные силуэты, естественные жесты и сдержанная палитра. Полноформатная композиция. Без напечатанных надписей, рамок, логотипов и водяных знаков.
